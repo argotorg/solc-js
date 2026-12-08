@@ -270,6 +270,8 @@ jobs:
             solc_version=$(jq --raw-output .version node_modules/solc/package.json)
 
             sed -i 's|pragma solidity [^;]\+;|pragma solidity *;|g' contracts/Token.sol
+            # TODO: Remove when Hardhat's console.sol allows 0.9.
+            sed -i 's|pragma solidity >=0\.4\.22 <0\.9\.0;|pragma solidity >=0.4.22;|' node_modules/hardhat/console.sol
 
             {
               echo "const {TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD} = require('hardhat/builtin-tasks/task-names');"
